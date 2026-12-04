@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mohid - eng ishonchli va arzon smart soatlarni shu yerdan toping.">
+  <title>Mohid - Discover Most Suitable Watches (Pure CSS)</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Bu checkboxlar CSS orqali qidiruv panelini va savatcha oynasini ochish/yopish uchun ishlatiladi -->
+  <input type="checkbox" id="search-toggle" class="modal-checkbox" aria-hidden="true">
+  <input type="checkbox" id="cart-toggle" class="modal-checkbox" aria-hidden="true">
+
+  <!-- Modals (JS-siz ochiluvchi oyna va savatcha) -->
+  <div class="cart-modal">
+    <div class="modal-content">
+      <label for="cart-toggle" class="close-btn">&times;</label>
+      <h2>Savatcha</h2>
+      <div class="cart-items" id="cart-items">
+        <p class="cart-empty">Siz tanlagan mahsulotlar bu yerda ko'rinadi.</p>
+      </div>
+      <div class="cart-total" id="cart-total"></div>
+      <a href="#products" class="btn-primary modal-action">Xaridni davom ettirish</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="#" class="logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="2" width="12" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2" />
+          <circle cx="12" cy="12" r="4" />
+        </svg>
+        Mohid
+      </a>
+
+      <!-- Navigation Linklar -->
+      <nav class="nav">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#brands" class="nav-link">Brands <span>▾</span></a>
+        <a href="#products" class="nav-link">Recent Products</a>
+        <a href="#testimonials" class="nav-link">Reviews</a>
+        <a href="#newsletter" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Header Iconlar -->
+      <div class="nav-icons">
+        <button id="theme-toggle" class="icon-btn" title="Rejimni almashtirish" type="button">
+          <span class="theme-icon">🌙</span>
+        </button>
+        <label for="search-toggle" class="icon-btn" title="Search">&#128269;</label>
+        <a href="#newsletter" class="icon-btn" title="Account">&#128100;</a>
+        <label for="cart-toggle" class="icon-btn" title="Savatcha">
+          🛒 <span class="cart-badge" id="cart-count">0</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Hidden Search Bar (CSS Pop-down) -->
+    <div class="search-overlay">
+      <form action="#products" method="get" class="container search-bar-form">
+        <input type="text" placeholder="Find the best brands..." required>
+        <button type="submit" class="btn-primary">Search</button>
+        <label for="search-toggle" class="close-search">&times;</label>
+      </form>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <h1>Discover<br>Most Suitable<br>Watches</h1>
+        <p>Find the best, reliable, and cheap smart watches here. We focus on product quality. Here you can find smart
+          watches of almost all brands. So why you are waiting? Just order now!</p>
+
+        <form action="#products" method="get" class="search-box">
+          <span class="search-icon">&#128269;</span>
+          <input type="text" placeholder="Find the best brands" required>
+          <button type="submit" class="btn-primary">Search</button>
+        </form>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=600&q=80"
+          alt="Smart Watch" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Brands Section -->
+  <section id="brands" class="brands-section container">
+    <a href="https://www.apple.com/watch/" target="_blank" rel="noopener" class="brand-card">
+      <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=150&q=80"
+        alt="Apple Watch" loading="lazy">
+      <div>
+        <h3>Apple</h3>
+        <p>Apple is one of the most famous smart watches providing company.</p>
+      </div>
+    </a>
+    <a href="https://www.mi.com/global/watch/" target="_blank" rel="noopener" class="brand-card">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=150&q=80"
+        alt="Xiaomi Watch" loading="lazy">
+      <div>
+        <h3>Xiaomi</h3>
+        <p>Xiaomi smart watches are produced by MI company.</p>
+      </div>
+    </a>
+    <a href="https://www.fitbit.com/" target="_blank" rel="noopener" class="brand-card">
+      <img src="https://images.unsplash.com/photo-1510017803434-a899398421b3?auto=format&fit=crop&w=150&q=80"
+        alt="FitBit Watch" loading="lazy">
+      <div>
+        <h3>FitBit</h3>
+        <p>FitBit smart watches are best for health and fitness features.</p>
+      </div>
+    </a>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="products-section container">
+    <div class="section-title">
+      <span class="sub-heading">Find your favourite smart watch.</span>
+      <h2>Our Latest Products</h2>
+    </div>
+
+    <div class="products-grid">
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=300&q=80"
+            alt="Apple Smart I" loading="lazy">
+          <label for="cart-toggle" class="add-cart-btn" data-name="Apple Smart I" data-price="255.00" tabindex="0">Add
+            to Cart</label>
+        </div>
+        <h3>Apple Smart I</h3>
+        <div class="stars">★★★★★</div>
+        <div class="price"><span class="old-price">$300.00</span> $255.00</div>
+      </div>
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=300&q=80"
+            alt="Apple Smart II" loading="lazy">
+          <label for="cart-toggle" class="add-cart-btn" data-name="Apple Smart II" data-price="255.00" tabindex="0">Add
+            to Cart</label>
+        </div>
+        <h3>Apple Smart II</h3>
+        <div class="stars">★★★★★</div>
+        <div class="price"><span class="old-price">$300.00</span> $255.00</div>
+      </div>
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=300&q=80"
+            alt="Apple Smart III" loading="lazy">
+          <label for="cart-toggle" class="add-cart-btn" data-name="Apple Smart III" data-price="255.00" tabindex="0">Add
+            to Cart</label>
+        </div>
+        <h3>Apple Smart III</h3>
+        <div class="stars">★★★★★</div>
+        <div class="price"><span class="old-price">$300.00</span> $255.00</div>
+      </div>
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1510017803434-a899398421b3?auto=format&fit=crop&w=300&q=80"
+            alt="Apple Smart IV" loading="lazy">
+          <label for="cart-toggle" class="add-cart-btn" data-name="Apple Smart IV" data-price="399.00" tabindex="0">Add
+            to Cart</label>
+        </div>
+        <h3>Apple Smart IV</h3>
+        <div class="stars">★★★★★</div>
+        <div class="price"><span class="old-price">$450.00</span> $399.00</div>
+      </div>
+      <!-- Product 5 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=300&q=80"
+            alt="Samsung Watch Pro" loading="lazy">
+          <label for="cart-toggle" class="add-cart-btn" data-name="Samsung Watch Pro" data-price="255.00"
+            tabindex="0">Add to Cart</label>
+        </div>
+        <h3>Samsung Watch Pro</h3>
+        <div class="stars">★★★★★</div>
+        <div class="price"><span class="old-price">$300.00</span> $255.00</div>
+      </div>
+      <!-- Product 6 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=300&q=80"
+            alt="Fitbit Max 1" loading="lazy">
+          <label for="cart-toggle" class="add-cart-btn" data-name="Fitbit Max 1" data-price="155.00" tabindex="0">Add to
+            Cart</label>
+        </div>
+        <h3>Fitbit Max 1</h3>
+        <div class="stars">★★★★★</div>
+        <div class="price">$155.00</div>
+      </div>
+    </div>
+
+    <div class="center-btn">
+      <a href="#products" class="btn-primary btn-more">View More</a>
+    </div>
+  </section>
+
+  <!-- Testimonials Section (Pure CSS Drag & Scroll-Snap Slider) -->
+  <section id="testimonials" class="testimonials container">
+    <div class="section-title">
+      <span class="sub-heading">Here are some of the best clients.</span>
+      <h2>What People Say About Us</h2>
+    </div>
+
+    <!-- Slayder konteyneri -->
+    <div class="testimonial-slider">
+      <!-- Slide 1 -->
+      <div class="testimonial-card" id="slide-1">
+        <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=120&q=80"
+          alt="Hamza Faizi" loading="lazy">
+        <div>
+          <h3>Hamza Faizi</h3>
+          <p>Don't waste time, just order! This is the best website to purchase smart watches.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="testimonial-card" id="slide-2">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80"
+          alt="Hafiz Huzaifa" loading="lazy">
+        <div>
+          <h3>Hafiz Huzaifa</h3>
+          <p>I've been purchasing smart watches of Mohid for a long time. All the products are good quality.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="testimonial-card" id="slide-3">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80"
+          alt="Alex Rivera" loading="lazy">
+        <div>
+          <h3>Alex Rivera</h3>
+          <p>Super fast delivery and brilliant packaging! Will definitely buy again from Mohid.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="testimonial-card" id="slide-4">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80"
+          alt="Sarah Connor" loading="lazy">
+        <div>
+          <h3>Sarah Connor</h3>
+          <p>Great prices and original products. High reliability and friendly customer support!</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination Dots (CSS Navigation Linklar) -->
+    <div class="dots">
+      <a href="#slide-1" class="dot" title="Slide 1"></a>
+      <a href="#slide-2" class="dot" title="Slide 2"></a>
+      <a href="#slide-3" class="dot" title="Slide 3"></a>
+      <a href="#slide-4" class="dot" title="Slide 4"></a>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section id="newsletter" class="newsletter container">
+    <div class="newsletter-card">
+      <div class="newsletter-text">
+        <h2>Subscribe To Newsletter</h2>
+        <p>Get free guide about smart watches daily.</p>
+        <form action="#hero" method="get" class="subscribe-box">
+          <input type="email" placeholder="Enter Email Address" required>
+          <button type="submit" class="btn-primary">Subscribe</button>
+        </form>
+      </div>
+      <div class="newsletter-img">
+        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=300&q=80"
+          alt="Newsletter Watch" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Copyright @ 2026 | Mohid (Pure CSS Project)</p>
+  </footer>
+
+  <script src="./script.js"></script>
+
+</body>
+
+</html>
